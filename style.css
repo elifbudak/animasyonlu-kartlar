@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Maven+Pro:wght@700&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    padding: 1rem 0;
+}
+
+.navbar .logo {
+    font-family: 'Herr Von Muellerhoff', cursive;
+    font-size: 32px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul a {
+    text-decoration: none;
+    color: inherit;
+    font-size: 14px;
+}
+
+/* PANELS */
+.container {
+    display: flex;
+    width: 90%;
+    height: 80%;
+}
+
+.panel {
+    background-size: cover;
+    background-position: center;
+    height: 80vh;
+    margin: 10px;
+    border-radius: 50px;
+    cursor: pointer;
+    flex: 0.5;
+    position: relative;
+    transition: flex 0.7s ease-in;
+    overflow: hidden;
+}
+
+/* karartma overlay */
+.panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.panel.active::before { opacity: 1; }
+
+.panel h3 {
+    font-family: 'Herr Von Muellerhoff', cursive;
+    font-size: 42px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease-in 0.4s;
+    white-space: nowrap;
+    color: white;
+    margin: 0;
+    z-index: 1;
+}
+
+.panel.active { flex: 3; }
+.panel.active h3 { opacity: 1; }
+
+@media (max-width: 600px) {
+    .container { width: 100vw; }
+    .panel:nth-of-type(3),
+    .panel:nth-of-type(4) { display: none; }
+}
